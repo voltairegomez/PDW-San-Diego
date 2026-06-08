@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDW Asset Care — City of San Diego</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --teal: #5C8688;
+      --teal-bright: #7FB3B5;
+      --teal-dim: #3A5557;
+      --teal-faint: rgba(92,134,136,0.14);
+      --bg: #0A0D0D;
+      --bg2: #101515;
+      --bg3: #161D1D;
+      --line: rgba(92,134,136,0.22);
+      --text: #E8EDED;
+      --muted: #8FA3A4;
+      --gold: #C9A86A;
+      --red: #C96A6A;
+      --green: #6AC98F;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    a {
+      color: var(--teal-bright);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10,13,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .hwrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 22px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .logo-icon {
+      font-size: 32px;
+    }
+    .logo .lt {
+      line-height: 1.05;
+    }
+    .logo .lt b {
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+    .logo .lt span {
+      font-size: 10px;
+      letter-spacing: 0.34em;
+      color: var(--teal-bright);
+    }
+    nav {
+      display: flex;
+      gap: 4px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+    nav button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    nav button:hover,
+    nav button.active {
+      color: var(--text);
+      background: var(--teal-faint);
+    }
+    .role {
+      display: flex;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      font-size: 11px;
+    }
+    .role button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 7px 13px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      transition: 0.2s;
+    }
+    .role button.on {
+      background: var(--teal);
+      color: #0A0D0D;
+      font-weight: 600;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 30px 22px 80px;
+    }
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--teal-bright);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 38px;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+    h3 {
+      font-size: 18px;
+      margin: 32px 0 16px;
+      font-weight: 600;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .g4 {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .g3 {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .card {
+      background: linear-gradient(160deg, var(--bg2), var(--bg3));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .stat .n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      color: var(--teal-bright);
+      line-height: 1;
+    }
+    .stat .l {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    .grid.g3 .card {
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .grid.g3 .card:hover {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+    .thumb {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      background: radial-gradient(circle at 30% 20%, rgba(92,134,136,0.25), rgba(10,13,13,0.6)), linear-gradient(150deg, #15201F, #0C1010);
+      border-bottom: 1px solid var(--line);
+      border-radius: 10px 10px 0 0;
+    }
+    .thumb img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+    }
+    .abody {
+      padding: 14px 16px;
+    }
+    .aid {
+      font-size: 11px;
+      color: var(--teal-bright);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .aname {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 2px 0 6px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .badge.ok {
+      background: rgba(106, 201, 143, 0.2);
+      color: var(--green);
+    }
+    .badge.warn {
+      background: rgba(201, 106, 106, 0.2);
+      color: var(--red);
+    }
+    .badge.info {
+      background: rgba(127, 179, 181, 0.2);
+      color: var(--teal-bright);
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .chip:hover {
+      border-color: var(--teal);
+      color: var(--text);
+    }
+    .chip.on {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #0A0D0D;
+    }
+    .btn {
+      background: var(--teal);
+      color: #0A0D0D;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      letter-spacing: 0.04em;
+    }
+    .btn:hover {
+      background: var(--teal-bright);
+    }
+    .btn.danger {
+      background: var(--red);
+    }
+    .btn.danger:hover {
+      background: #b85a5a;
+    }
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+    .btn.ghost:hover {
+      border-color: var(--teal);
+      background: var(--teal-faint);
+    }
+    .btnrow {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    th {
+      text-align: left;
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .dethead {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+    .qrbox {
+      width: 220px;
+      height: 220px;
+      background: linear-gradient(160deg, var(--bg2), var(--bg3));
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .spec {
+      font-size: 13px;
+    }
+    .spec .k {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 10px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .spec .v {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .photo {
+      background: linear-gradient(160deg, var(--bg2), var(--bg3));
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ph {
+      font-size: 48px;
+    }
+    .cap {
+      font-size: 10px;
+      color: var(--muted);
+      padding: 6px 8px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .timeline {
+      border-left: 2px solid var(--teal);
+      padding-left: 20px;
+      margin: 20px 0;
+      position: relative;
+    }
+    .timeline-event {
+      margin: 20px 0;
+      position: relative;
+    }
+    .timeline-event:before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: var(--teal);
+      border-radius: 50%;
+      position: absolute;
+      left: -27px;
+      top: 2px;
+      border: 3px solid var(--bg);
+    }
+    .timeline-date {
+      font-size: 11px;
+      color: var(--teal-bright);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .timeline-text {
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .msgwrap {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      height: 600px;
+    }
+    .threads {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: 0.2s;
+      border-left: 3px solid transparent;
+    }
+    .th:hover {
+      background: var(--teal-faint);
+    }
+    .th.on {
+      background: var(--teal-faint);
+      border-left-color: var(--teal);
+    }
+    .who {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .prev {
+      font-size: 11px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .chat {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chatlog {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bubble {
+      max-width: 70%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      word-wrap: break-word;
+      animation: slideIn 0.3s;
+    }
+    .bubble.them {
+      background: var(--bg2);
+      color: var(--text);
+      align-self: flex-start;
+      border: 1px solid var(--line);
+    }
+    .bubble.me {
+      background: var(--teal);
+      color: #0A0D0D;
+      align-self: flex-end;
+    }
+    .bm {
+      font-size: 10px;
+      margin-top: 4px;
+      opacity: 0.6;
+    }
+    .composer {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .composer input {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      background: var(--bg2);
+      color: var(--text);
+      font-family: inherit;
+    }
+    .composer input::placeholder {
+      color: var(--muted);
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+    .modal {
+      background: linear-gradient(160deg, var(--bg2), var(--bg3));
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 500px;
+      width: 90%;
+    }
+    .modal h2 {
+      margin-bottom: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+    }
+    .field {
+      margin-bottom: 20px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .field textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .hidden {
+      display: none;
+    }
+    @media (max-width: 800px) {
+      .dethead {
+        grid-template-columns: 1fr;
+      }
+      .msgwrap {
+        grid-template-columns: 1fr;
+      }
+      .specs {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+    }
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <div class="logo" onclick="goTo('dashboard')">
+      <div class="logo-icon">🏛️</div>
+      <div class="lt">
+        <b>PURE DESIGN</b><br>
+        <span>WERX · ASSET CARE</span>
+      </div>
+    </div>
+    <nav id="nav">
+      <button onclick="goTo('dashboard')">Dashboard</button>
+      <button onclick="goTo('assets')">Assets</button>
+      <button onclick="goTo('requests')">Requests</button>
+      <button onclick="goTo('reports')">Reports</button>
+      <button onclick="goTo('messages')">Messages</button>
+    </nav>
+    <div class="role" id="roleSwitch">
+      <button data-role="pdw" class="on" onclick="setRole('pdw')">PDW Internal</button>
+      <button data-role="city" onclick="setRole('city')">City of San Diego</button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+const PROPERTIES = [
+  { id: 1, name: 'Balboa Park', program: 'Dignity Standard Pilot', city: 'San Diego, CA', loc: 'Central' },
+  { id: 2, name: 'Torrey Pines State Natural Reserve', program: 'Dignity Standard Pilot', city: 'San Diego, CA', loc: 'North County' },
+  { id: 3, name: 'Mission Beach Boardwalk', program: 'Dignity Standard Pilot', city: 'San Diego, CA', loc: 'Coastal' },
+  { id: 4, name: 'Civic Center Plaza', program: 'Dignity Standard', city: 'San Diego, CA', loc: 'Downtown' },
+];
+
+const DB = {
+  assets: [
+    { id: 'BP-B-001', type: 'Bench', model: 'Dignity Bench', property: 1, loc: 'Central Plaza', status: 'In Service', installed: 'Jan 2024', warranty: { years: 10, ext: 5, start: 'Jan 2024' }, build: ['Welded aluminum frame', 'Anti-graffiti coating', 'Galvanized hardware', 'UV-resistant slats'], photos: [{ q: 'Quarterly inspection — PASS', emoji: '✓' }, { q: 'Installation day', emoji: '📸' }], history: [{ d: 'JAN 24', t: 'Installation — units delivered and installed' }, { d: 'APR 24', t: 'Quarterly inspection — PASS · anti-graffiti seal verified' }, { d: 'JUL 24', t: 'Quarterly inspection — PASS · no corrosion observed' }] },
+    { id: 'BP-T-001', type: 'Table', model: 'Dignity Table', property: 1, loc: 'Botanical Building', status: 'In Service', installed: 'Jan 2024', warranty: { years: 10, ext: 5, start: 'Jan 2024' }, build: ['Aluminum frame', 'Composite tabletop', 'Anti-graffiti coating', 'Corrosion-resistant fasteners'], photos: [{ q: 'Quarterly inspection — PASS', emoji: '✓' }], history: [{ d: 'JAN 24', t: 'Installation — units delivered and installed' }, { d: 'APR 24', t: 'Quarterly inspection — PASS' }] },
+    { id: 'BP-P-001', type: 'Planter', model: 'Dignity Planter', property: 1, loc: 'Palm Canyon', status: 'In Service', installed: 'Feb 2024', warranty: { years: 10, ext: 5, start: 'Feb 2024' }, build: ['Cast aluminum body', 'Powder-coated finish', 'Drainage system', 'Reinforced base'], photos: [{ q: 'Quarterly check', emoji: '✓' }], history: [{ d: 'FEB 24', t: 'Installation — units delivered and installed' }] },
+    { id: 'BP-R-001', type: 'Receptacle', model: 'Dignity Receptacle', property: 1, loc: 'Japanese Friendship Garden', status: 'Service Requested', installed: 'Jan 2024', warranty: { years: 10, ext: 5, start: 'Jan 2024' }, build: ['Stainless steel interior', 'Aluminum frame', 'Hinged door with spring closure', 'Anti-rust treatment'], photos: [{ q: 'Inspection', emoji: '📸' }], history: [{ d: 'JAN 24', t: 'Installation — units delivered and installed' }, { d: 'JUN 24', t: 'Hinge service scheduled — maintenance report filed' }] },
+    { id: 'TP-B-001', type: 'Bench', model: 'Dignity Bench', property: 2, loc: 'Scenic Overlook', status: 'In Service', installed: 'Mar 2024', warranty: { years: 10, ext: 5, start: 'Mar 2024' }, build: ['Welded aluminum frame', 'Anti-graffiti coating', 'Galvanized hardware', 'UV-resistant slats'], photos: [{ q: 'Installation day', emoji: '📸' }], history: [{ d: 'MAR 24', t: 'Installation — units delivered and installed' }] },
+    { id: 'MB-T-001', type: 'Table', model: 'Dignity Table', property: 3, loc: 'Boardwalk Center', status: 'In Service', installed: 'Apr 2024', warranty: { years: 10, ext: 5, start: 'Apr 2024' }, build: ['Aluminum frame', 'Composite tabletop', 'Anti-graffiti coating', 'Corrosion-resistant fasteners'], photos: [{ q: 'Coastal installation', emoji: '📸' }], history: [{ d: 'APR 24', t: 'Installation — units delivered and installed' }] },
+    { id: 'CC-R-001', type: 'Receptacle', model: 'Dignity Receptacle', property: 4, loc: 'Main Plaza', status: 'In Service', installed: 'Feb 2024', warranty: { years: 10, ext: 5, start: 'Feb 2024' }, build: ['Stainless steel interior', 'Aluminum frame', 'Hinged door with spring closure', 'Anti-rust treatment'], photos: [{ q: 'Downtown installation', emoji: '📸' }], history: [{ d: 'FEB 24', t: 'Installation — units delivered and installed' }] },
+  ],
+  requests: [
+    { id: 'REQ-001', assetId: 'BP-R-001', type: 'Service', issue: 'Hinge stiffness — requires lubrication', photos: [], by: 'Maria Sanchez', date: 'JUN 15', status: 'Open — pending approval' },
+    { id: 'REQ-002', assetId: 'BP-B-001', type: 'Photo Upload', issue: 'Quarterly inspection documentation', photos: [], by: 'David Chen', date: 'JUN 10', status: 'Approved — next SD route' },
+  ],
+  threads: [
+    { id: 1, who: 'Maria Sanchez — Balboa Park Maintenance', msgs: [
+      { t: 'Hi, the receptacle near Japanese Garden has a stiff hinge', d: 'JUN 15 2:30pm', me: false },
+      { t: 'Submitted service request REQ-001. We\'ll schedule a technician visit next week.', d: 'JUN 15 2:45pm', me: true },
+      { t: 'Thanks! We appreciate the quick response.', d: 'JUN 15 3:10pm', me: false },
+    ]},
+    { id: 2, who: 'Downtown Parks Mgmt — Civic Center', msgs: [
+      { t: 'Do you have availability to add 4 more benches to the plaza?', d: 'JUN 8 10:15am', me: false },
+      { t: 'Yes, we can do a quote. Can you send site photos and specs?', d: 'JUN 8 11:00am', me: true },
+    ]},
+  ],
+};
+
+let currentView = 'dashboard';
+let currentAssetFilter = 'All';
+let currentThread = 1;
+let currentRole = 'pdw';
+
+const TYPE_IMGS = {
+  'Bench': 'dignity-bench.png',
+  'Table': 'dignity-table.png',
+  'Planter': 'dignity-planter.png',
+  'Receptacle': 'dignity-receptacle.png',
+};
+
+function goTo(view, param) {
+  currentView = view;
+  if (param !== undefined) currentAssetFilter = param;
+  render();
+  updateNav();
+}
+
+function setRole(role) {
+  currentRole = role;
+  document.querySelectorAll('.role button').forEach(b => b.classList.remove('on'));
+  document.querySelector(`[data-role="${role}"]`).classList.add('on');
+  render();
+}
+
+function updateNav() {
+  document.querySelectorAll('nav button').forEach((btn, i) => {
+    const views = ['dashboard', 'assets', 'requests', 'reports', 'messages'];
+    btn.classList.toggle('active', views[i] === currentView);
+  });
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+function render() {
+  const app = document.getElementById('app');
+  let html = '';
+
+  if (currentView === 'dashboard') html = renderDashboard();
+  else if (currentView === 'assets') html = renderAssets();
+  else if (currentView === 'asset') html = renderAssetDetail();
+  else if (currentView === 'requests') html = renderRequests();
+  else if (currentView === 'reports') html = renderReports();
+  else if (currentView === 'messages') html = renderMessages();
+
+  app.innerHTML = html;
+
+  if (currentView === 'asset') {
+    setTimeout(() => {
+      const assetId = window.location.hash.split('/')[2];
+      const asset = DB.assets.find(a => a.id === assetId);
+      if (asset) {
+        const qrbox = document.getElementById('qrbox');
+        if (qrbox) {
+          qrbox.innerHTML = '';
+          new QRCode(qrbox, {
+            text: `${window.location.origin}?asset=${asset.id}`,
+            width: 180,
+            height: 180,
+            colorDark: '#E8EDED',
+            colorLight: '#0A0D0D'
+          });
+        }
+      }
+    }, 100);
+  }
+}
+
+function renderDashboard() {
+  const attn = DB.assets.filter(a => a.status !== 'In Service');
+  return `
+    <div class="kicker">CITY OF SAN DIEGO PARKS & CIVIC CENTERS</div>
+    <h1>Asset Care Dashboard</h1>
+    <div class="sub">Every furnishing under PDW care — serialized, photographed quarterly, and covered in writing. Track across all San Diego properties.</div>
+
+    <div class="grid g4">
+      <div class="card">
+        <div class="stat">
+          <div class="n">${DB.assets.length}</div>
+          <div class="l">Assets Under Care</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stat">
+          <div class="n">${DB.assets.filter(a=>a.status==='In Service').length}</div>
+          <div class="l">In Service</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stat">
+          <div class="n">${DB.requests.filter(r=>r.status.startsWith('Open')).length}</div>
+          <div class="l">Open Requests</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stat">
+          <div class="n">10<span style="font-size:20px">+10</span></div>
+          <div class="l">Year Warranty</div>
+        </div>
+      </div>
+    </div>
+
+    ${attn.length ? `
+    <h3>Attention Needed</h3>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Last Event</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${attn.map(a => `<tr>
+            <td style="color:var(--teal-bright);cursor:pointer" onclick="currentView='asset';window.location.hash='/asset/${a.id}';render()">${a.id}</td>
+            <td>${a.type}</td>
+            <td>${esc(a.loc)}</td>
+            <td><span class="badge ${a.status==='In Service'?'ok':'warn'}">${esc(a.status)}</span></td>
+            <td class="meta">${esc(a.history[a.history.length-1].t)}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    ` : ''}
+
+    <h3>How the QR Tag Works</h3>
+    <div class="grid g3">
+      <div class="card">
+        <div style="font-size:26px;margin-bottom:12px">①</div>
+        <b>Scan the tag</b>
+        <div class="meta" style="margin-top:6px">Every unit carries a discreet serialized QR. Scanning opens this record — no app store, no login for field staff.</div>
+      </div>
+      <div class="card">
+        <div style="font-size:26px;margin-bottom:12px">②</div>
+        <b>See everything</b>
+        <div class="meta" style="margin-top:6px">Specs, warranty status, quarterly photo record, and full service history for that exact unit.</div>
+      </div>
+      <div class="card">
+        <div style="font-size:26px;margin-bottom:12px">③</div>
+        <b>One-tap action</b>
+        <div class="meta" style="margin-top:6px">Request service or replacement, attach damage photos, and message PDW directly.</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderAssets() {
+  const types = ['All', 'Bench', 'Table', 'Planter', 'Receptacle'];
+  const list = currentAssetFilter === 'All' ? DB.assets : DB.assets.filter(a => a.type === currentAssetFilter);
+
+  return `
+    <div class="kicker">City of San Diego</div>
+    <h1>Asset Registry</h1>
+    <div class="sub">${DB.assets.length} serialized units under the Dignity Standard program.</div>
+    <div class="filters">
+      ${types.map(t => `<button class="chip ${t === currentAssetFilter ? 'on' : ''}" onclick="goTo('assets','${t}')">${t === 'All' ? 'All' : t === 'Bench' ? 'Benches' : t + 's'}</button>`).join('')}
+    </div>
+    <div class="grid g3">
+      ${list.map(a => `
+        <div class="card" onclick="currentView='asset';window.location.hash='/asset/${a.id}';render()">
+          <div class="thumb">
+            ${TYPE_IMGS[a.type] ? `<img src="${TYPE_IMGS[a.type]}">` : a.type[0]}
+          </div>
+          <div class="abody">
+            <div class="aid">${a.id}</div>
+            <div class="aname">${esc(a.model)}</div>
+            <div class="meta">${esc(a.loc)}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderAssetDetail() {
+  const assetId = window.location.hash.split('/')[2];
+  const a = DB.assets.find(x => x.id === assetId);
+  if (!a) return '<h1>Asset not found</h1>';
+
+  const reqs = DB.requests.filter(r => r.assetId === a.id);
+  const prop = PROPERTIES.find(p => p.id === a.property);
+
+  return `
+    <div class="kicker"><a onclick="goTo('assets');return false" href="#">← Asset Registry</a></div>
+    <div class="card dethead">
+      <div class="qrbox" id="qrbox"></div>
+      <div>
+        <div class="aid">${a.id} · ${a.type.toUpperCase()}</div>
+        <h1>${esc(a.model)}</h1>
+        <div class="meta">${esc(a.loc)} · ${esc(prop.name)}</div>
+        <div style="margin-top:10px">
+          <span class="badge ${a.status === 'In Service' ? 'ok' : 'warn'}">${esc(a.status)}</span>
+          <span class="badge info">Warranty: Year 1 of ${a.warranty.years} (+${a.warranty.ext} extendable)</span>
+        </div>
+        <div class="specs">
+          <div class="spec">
+            <div class="k">Installed</div>
+            <div class="v">${a.installed}</div>
+          </div>
+          <div class="spec">
+            <div class="k">Warranty Start</div>
+            <div class="v">${a.warranty.start}</div>
+          </div>
+          <div class="spec">
+            <div class="k">Reinforcement</div>
+            <div class="v">Galvanized + Metalized</div>
+          </div>
+          <div class="spec">
+            <div class="k">Exterior</div>
+            <div class="v">Anti-Graffiti PermaCoat</div>
+          </div>
+        </div>
+        <div class="btnrow">
+          <button class="btn" onclick="openRequestModal('${a.id}', 'Service')">Request Service</button>
+          <button class="btn danger" onclick="openRequestModal('${a.id}', 'Replacement')">Request Replacement</button>
+          <button class="btn ghost" onclick="openRequestModal('${a.id}', 'Photo Upload')">Upload Photos</button>
+        </div>
+      </div>
+    </div>
+
+    <h3>Engineered Build</h3>
+    <div class="grid g4">
+      ${a.build.map(b => `
+        <div class="card" style="padding:14px 16px;font-size:13px">
+          <span style="color:var(--teal-bright)">✓</span> ${b}
+        </div>
+      `).join('')}
+    </div>
+
+    <h3>Photo Record</h3>
+    <div class="photos">
+      ${a.photos.map(p => `
+        <div class="photo">
+          ${TYPE_IMGS[a.type] ? `<img src="${TYPE_IMGS[a.type]}">` : `<div class="ph">${p.emoji}</div>`}
+          <div class="cap">${esc(p.q)}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <h3>Service History</h3>
+    <div class="timeline">
+      ${a.history.map(h => `
+        <div class="timeline-event">
+          <div class="timeline-date">${h.d}</div>
+          <div class="timeline-text">${esc(h.t)}</div>
+        </div>
+      `).join('')}
+      ${reqs.map(r => `
+        <div class="timeline-event">
+          <div class="timeline-date">${r.date}</div>
+          <div class="timeline-text">
+            ${r.type} request ${r.id} — ${esc(r.issue)}
+            <span class="badge ${r.status.startsWith("Open") ? 'warn' : 'info'}">${esc(r.status)}</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderRequests() {
+  return `
+    <div class="kicker">City of San Diego</div>
+    <h1>Service & Replacement Requests</h1>
+    <div class="sub">${currentRole === 'pdw' ? 'All requests across San Diego properties. Approve, schedule to a route, and close.' : 'Requests submitted by your maintenance team.'}</div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Request ID</th>
+            <th>Asset</th>
+            <th>Issue</th>
+            <th>Submitted By</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${DB.requests.map(r => `
+            <tr>
+              <td style="color:var(--teal-bright)">${r.id}</td>
+              <td><a onclick="currentView='asset';window.location.hash='/asset/${r.assetId}';render();return false" href="#">${r.assetId}</a></td>
+              <td>${esc(r.issue)}${r.photos.length ? ` · <span class="badge info">${r.photos.length} photo${r.photos.length > 1 ? 's' : ''}</span>` : ''}</td>
+              <td class="meta">${r.date} · ${esc(r.by)}</td>
+              <td>
+                ${r.status.startsWith("Open") ? `
+                  <span class="badge warn">${esc(r.status)}</span>
+                  ${currentRole === 'pdw' ? `<button class="chip" style="margin-left:6px" onclick="approveRequest('${r.id}')">Approve → route</button>` : ''}
+                ` : `<span class="badge info">${esc(r.status)}</span>`}
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderReports() {
+  const closed = DB.requests.filter(r => !r.status.startsWith('Open')).length;
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--line)">
+      <div>
+        <div class="kicker">Quarterly Program Report</div>
+        <h1>Asset Care Summary</h1>
+        <div class="meta">Dignity Standard Pilot · Prepared by Pure Design Werx · ${new Date().toLocaleDateString()}</div>
+      </div>
+      <div class="btnrow" style="margin:0">
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn ghost" onclick="alert('Report sent to Parks Director ✓')">Send to Parks Director</button>
+      </div>
+    </div>
+
+    <div class="grid g4">
+      <div class="card">
+        <div class="stat">
+          <div class="n">${DB.assets.length}</div>
+          <div class="l">Units Under Care</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stat">
+          <div class="n">${DB.assets.length}</div>
+          <div class="l">Quarterly Photos Taken</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stat">
+          <div class="n">${closed}</div>
+          <div class="l">Requests Resolved</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stat">
+          <div class="n">0</div>
+          <div class="l">Warranty Failures</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Condition Summary by Category</h3>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Count</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${['Bench', 'Table', 'Planter', 'Receptacle'].map(t => {
+            const count = DB.assets.filter(a => a.type === t).length;
+            const att = DB.assets.filter(a => a.type === t && a.status !== 'In Service').length;
+            return `<tr>
+              <td>${t}</td>
+              <td>${count}</td>
+              <td>${att ? `<span class="badge warn">${att} needs attention</span>` : `<span class="badge ok">All clear</span>`}</td>
+              <td class="meta">${att ? (t === 'Receptacle' ? 'Hinge service scheduled — warranty' : 'Regular maintenance on schedule') : 'Anti-graffiti seal intact; no corrosion observed'}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Program Notes for Management</h3>
+    <div class="card">
+      <p>All Dignity Standard furnishings across San Diego properties continue to perform to specification. Quarterly inspections show 100% coating integrity. One hinge service is scheduled for Balboa Park receptacle under warranty coverage.</p>
+      <p style="margin-top:12px">Recommend: Continue quarterly photo documentation and expand program to additional properties in FY2025.</p>
+    </div>
+  `;
+}
+
+function renderMessages() {
+  const th = DB.threads.find(t => t.id === currentThread);
+
+  return `
+    <div class="kicker">Direct line — no phone tag</div>
+    <h1>Messages</h1>
+    <div class="sub">${currentRole === 'pdw' ? 'Threads with property maintenance teams and PDW production.' : 'Message PDW service directly — replies typically same business day.'}</div>
+    <div class="msgwrap">
+      <div class="threads">
+        ${DB.threads.map(t => `
+          <div class="th ${t.id === currentThread ? 'on' : ''}" onclick="currentThread=${t.id};render()">
+            <div class="who">${esc(t.who)}</div>
+            <div class="prev">${esc(t.msgs[t.msgs.length-1].t)}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="chat">
+        <div class="chatlog" id="chatlog">
+          ${th.msgs.map(m => `
+            <div class="bubble ${m.me ? 'me' : 'them'}">
+              ${esc(m.t)}
+              <div class="bm">${m.d}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="composer">
+          <input type="text" id="msgIn" placeholder="Write a message…" onkeydown="if(event.key==='Enter')sendMsg()">
+          <button class="btn" onclick="sendMsg()">Send</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function sendMsg() {
+  const input = document.getElementById('msgIn');
+  if (!input || !input.value.trim()) return;
+  const msg = input.value;
+  currentThread && DB.threads.find(t => t.id === currentThread).msgs.push({
+    t: msg,
+    d: new Date().toLocaleString().split(',')[1].trim(),
+    me: true
+  });
+  input.value = '';
+  render();
+  setTimeout(() => {
+    document.getElementById('chatlog').scrollTop = document.getElementById('chatlog').scrollHeight;
+  }, 50);
+}
+
+function approveRequest(id) {
+  const req = DB.requests.find(r => r.id === id);
+  if (req) {
+    req.status = 'Approved — next SD route';
+    alert('✓ Request approved and added to next San Diego route');
+    render();
+  }
+}
+
+function openRequestModal(assetId, type) {
+  const modal = document.getElementById('modal');
+  modal.innerHTML = `
+    <h2>Request ${type}</h2>
+    <div class="field">
+      <label>Asset</label>
+      <input type="text" value="${assetId}" disabled>
+    </div>
+    <div class="field">
+      <label>Request Type</label>
+      <select>
+        <option>Corrosion / rust</option>
+        <option>Mechanical (lid, hinge, hardware)</option>
+        <option>Impact damage</option>
+        <option>Graffiti / surface</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Description</label>
+      <textarea placeholder="Describe the issue…"></textarea>
+    </div>
+    <div class="modal-buttons">
+      <button class="btn" onclick="submitRequest('${assetId}')">Submit Request</button>
+      <button class="btn ghost" onclick="closeModal()">Cancel</button>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function submitRequest(assetId) {
+  const newId = 'REQ-' + String(DB.requests.length + 1).padStart(3, '0');
+  DB.requests.push({
+    id: newId,
+    assetId: assetId,
+    type: 'Service',
+    issue: 'New service request',
+    photos: [],
+    by: 'Maintenance Team',
+    date: new Date().toLocaleDateString().split('/')[0] + ' ' + new Date().toLocaleDateString().split('/')[1].toUpperCase(),
+    status: 'Open — pending approval'
+  });
+  alert(`✓ Request ${newId} submitted successfully`);
+  closeModal();
+  render();
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+// Init
+updateNav();
+render();
+</script>
+
+</body>
+</html>
